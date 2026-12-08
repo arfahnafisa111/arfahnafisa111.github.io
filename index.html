@@ -193,41 +193,5 @@ function show(p){
 tabs.forEach(function(t){t.addEventListener("click",function(e){e.preventDefault();show(t.dataset.p);try{history.replaceState(null,"","#"+t.dataset.p)}catch(err){}})});
 show(location.hash.slice(1)||"beranda");
 </script>
- <script>
-const daftarOS = [
-  { nama: "Android", pengembang: "Google", rilis: 2008, basis: "Linux", status: "aktif",
-    deskripsi: "Sistem operasi mobile paling banyak dipakai di dunia." },
-  { nama: "iOS", pengembang: "Apple", rilis: 2007, basis: "Darwin (turunan Unix)", status: "aktif",
-    deskripsi: "Sistem operasi khusus perangkat Apple." },
-  { nama: "Fuchsia", pengembang: "Google", rilis: 2021, basis: "Kernel Zircon", status: "aktif",
-    deskripsi: "Kernel baru, bukan berbasis Linux." },
-  { nama: "Symbian", pengembang: "Nokia", rilis: 1998, basis: "EPOC", status: "henti",
-    deskripsi: "Pernah menguasai pasar, tetapi terlambat menghadirkan toko aplikasi." },
-  { nama: "Windows Phone", pengembang: "Microsoft", rilis: 2010, basis: "Windows NT", status: "henti",
-    deskripsi: "Dihentikan pada 2017." },
-  { nama: "Bada", pengembang: "Samsung", rilis: 2010, basis: "Platform milik Samsung", status: "henti",
-    deskripsi: "Dilebur ke Tizen." }
-  // ...tambahkan sampai 16
-];
-
-function buatKartu(os) {
-  return `
-    <details class="card">
-      <summary>${os.nama}</summary>
-      <ul>
-        <li>Pengembang: ${os.pengembang}</li>
-        <li>Rilis: ${os.rilis}</li>
-        <li>Basis: ${os.basis}</li>
-      </ul>
-      <p>${os.deskripsi}</p>
-    </details>`;
-}
-
-document.getElementById("aktif").innerHTML =
-  daftarOS.filter(o => o.status === "aktif").map(buatKartu).join("");
-
-document.getElementById("henti").innerHTML =
-  daftarOS.filter(o => o.status === "henti").map(buatKartu).join("");
-</script>
 </body>
 </html>
